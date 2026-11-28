@@ -28,7 +28,7 @@ Taygedo Auto Sign（apk源码）/
 │   ├── app/                    # ★ Java 源码 & AndroidManifest.xml
 │   │   ├── MainActivity.java       主界面（登录 / 签到 / 账号管理 / 登录方式展示）
 │   │   ├── LoginActivity.java      登录页
-│   │   ├── MoreActivity.java       更多设置页（液态玻璃 / 自定义背景 / 同步开关）
+│   │   ├── MoreActivity.java       更多设置页（液态玻璃 / 自定义背景 / 定时签到时间 / 网络保活增强）
 │   │   ├── AddSenderActivity.java  添加发件箱
 │   │   ├── GachaActivity.java      抽卡分析页（记录展示 / 导入导出）
 │   │   ├── GachaHistoryStore.java  抽卡记录本地累积存储
@@ -38,7 +38,7 @@ Taygedo Auto Sign（apk源码）/
 │   │   ├── AccountStore.java       账号持久化（SharedPreferences + JSON）
 │   │   ├── LoginClient.java        塔吉多 / 老虎平台完整 HTTP 客户端
 │   │   ├── EmailSender.java        纯手写 SMTP 邮件客户端
-│   │   ├── SignReceiver.java       AlarmManager 定时签到接收器
+│   │   ├── SignReceiver.java       AlarmManager 定时签到接收器（idle 精确闹钟 + 逐日续订）
 │   │   ├── BootReceiver.java       开机自启动接收器
 │   │   ├── UpdateChecker.java      Gitee 静态 JSON 版本检测器
 │   │   ├── DailySignTracker.java   每日签到记录追踪
@@ -153,6 +153,14 @@ Android 原生工具（`aapt2` / `d8` / `javac`）对含中文或特殊字符的
 参见 [version.json](version.json)。
 
 ---
+
+## Taygedo Auto Sign v2.1.2
+
+- 新增「网络保活增强」开关（位于「更多设置」页，需先开启「定时签到」）：开启后定时签到改用系统允许在深度待机（Doze）中执行的精确闹钟，并在每次触发后自动续订次日闹钟，改善长时间锁屏后网络不可用导致的签到失败；关闭后恢复原有定时逻辑
+- 补全 `SignReceiver` 的清单声明，修复定时签到广播无法送达、自带定时任务不生效的问题
+- 新增「定时签到时间」设置（位于「更多设置」页）：可自定义每日签到时间，精确到分钟，修改后立即按新时间重新排程
+- 主页「定时签到」状态与启用提示同步展示自定义的签到时间
+- 长时间锁屏场景建议优先使用 App 内「定时签到」+「网络保活增强」，无需再依赖第三方自动任务打开应用
 
 ## Taygedo Auto Sign v2.1.1
 
