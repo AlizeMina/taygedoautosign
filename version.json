@@ -1,5 +1,5 @@
 {
-  "versionCode": 212,
+  "versionCode": 222,
   "versionName": "2.1.2",
   "downloadUrl": "https://github.com/alizemina/taygedoautosign/releases/latest/download/taygedoautosign.apk",
   "changelog": "## Taygedo Auto Sign v2.1.2\n\n- 新增「网络保活增强」开关（位于「更多设置」页，需先开启「定时签到」）：开启后定时签到改用系统允许在深度待机（Doze）中执行的精确闹钟，并在每次触发后自动续订次日闹钟，改善长时间锁屏后网络不可用导致的签到失败；关闭后恢复原有定时逻辑\n- 补全 SignReceiver 的清单声明，修复定时签到广播无法送达、自带定时任务不生效的问题\n- 新增「定时签到时间」设置（位于「更多设置」页）：可自定义每日签到时间，精确到分钟，修改后立即按新时间重新排程\n- 主页「定时签到」状态与启用提示同步展示自定义的签到时间\n- 长时间锁屏场景建议优先使用 App 内「定时签到」+「网络保活增强」，无需再依赖第三方自动任务打开应用\n\n安装包保存地址：Android/data/应用包名/files/Download\n一般情况下安装新版本后会自动删除安装包，如未删除可手动删除。"
