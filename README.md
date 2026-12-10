@@ -63,7 +63,7 @@ Taygedo Auto Sign（apk源码）/
 │   ├── app/                    # ★ Java 源码 & AndroidManifest.xml
 │   │   ├── MainActivity.java       主界面（登录 / 签到 / 账号管理 / 登录方式展示）
 │   │   ├── LoginActivity.java      登录页
-│   │   ├── MoreActivity.java       更多设置页（液态玻璃 / 自定义背景 / 定时签到时间 / 网络保活增强 / 电池优化白名单）
+│   │   ├── MoreActivity.java       更多设置页（液态玻璃 / 自定义背景 / 定时签到时间与备用时间点 / 网络保活增强 / 电池优化白名单）
 │   │   ├── AddSenderActivity.java  添加发件箱
 │   │   ├── GachaActivity.java      抽卡分析页（记录展示 / 导入导出）
 │   │   ├── GachaHistoryStore.java  抽卡记录本地累积存储
@@ -73,7 +73,7 @@ Taygedo Auto Sign（apk源码）/
 │   │   ├── AccountStore.java       账号持久化（SharedPreferences + JSON）
 │   │   ├── LoginClient.java        塔吉多 / 老虎平台完整 HTTP 客户端
 │   │   ├── EmailSender.java        纯手写 SMTP 邮件客户端
-│   │   ├── SignReceiver.java       AlarmManager 定时签到接收器（idle 精确闹钟 + 逐日续订 + 唤醒补签）
+│   │   ├── SignReceiver.java       AlarmManager 定时签到接收器（主时间 + 备用时间点 / idle 精确闹钟 / 并发等待补签 + 唤醒补签）
 │   │   ├── SignJobService.java     JobScheduler 网络恢复补签服务（持久化，最多重试 3 次）
 │   │   ├── AutoSignApp.java        应用入口：注册亮屏 / 解锁广播，触发唤醒补签
 │   │   ├── BootReceiver.java       开机自启动接收器
@@ -190,6 +190,17 @@ Android 原生工具（`aapt2` / `d8` / `javac`）对含中文或特殊字符的
 参见 [version.json](version.json)。
 
 ---
+
+## Taygedo Auto Sign v2.1.4
+
+- 新增「Root 增强（亮屏唤醒）」开关（位于「更多设置 → 网络保活增强」下方）：到点通过 root 亮屏退出 Doze 后再签到，仅亮屏、不强制熄屏；未启用定时签到时也会按主签到时间亮屏；此功能需要 Root 权限
+- 修复 Android 13+ 无法申请通知权限的问题（补充 POST_NOTIFICATIONS 声明与运行时申请）
+- 修复签到接口返回 HTTP 401（空响应体）时被当作普通失败，导致不触发 Token 刷新与密码兜底的问题；「今日已签」计入当天完成
+- 新增「备用定时签到时间」（位于「更多设置 → 定时签到时间」下方，仅开启「定时签到」时显示）：可自由添加 / 删除多个备用时间点
+- 主时间全部账号签到成功后，当天备用时间点不再执行；主时间失败时按从早到晚依次尝试，任一时间点签到成功则当天剩余备用时间点自动取消
+- 备用时间点随「网络保活增强」采用精确闹钟，并在每天触发后自动续订次日；删除时间点会同步取消对应闹钟
+- 定时签到触发时若已有签到流程在运行，改为等待其结束后补签一次，不再直接跳过
+- 新增定时签到本地诊断日志（`Android/data/应用包名/files/sign.log`），便于排查签到失败原因
 
 ## Taygedo Auto Sign v2.1.3
 
